@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Runas XR</title>
+  <link rel="icon" href="data:," />
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0f1e; color: #e8ecff; font-family: system-ui, sans-serif; }
+    #app { position: fixed; inset: 0; }
+    #draw { position: fixed; inset: 0; pointer-events: none; }
+    #panel { position: fixed; top: 16px; left: 16px; max-width: 360px; background: rgba(10, 14, 30, .82); border: 1px solid #2c3766; border-radius: 12px; padding: 14px 16px; line-height: 1.4; font-size: 14px; }
+    #panel h1 { margin: 0 0 6px; font-size: 20px; }
+    #panel ul { margin: 6px 0; padding-left: 18px; }
+    #buttons { display: flex; gap: 8px; margin: 10px 0 4px; flex-wrap: wrap; }
+    button { font: inherit; font-weight: 600; padding: 10px 14px; border-radius: 8px; border: 0; background: #5b7cff; color: white; cursor: pointer; }
+    button.secondary { background: #2c3766; }
+    button:disabled { background: #333a55; color: #8a90a8; cursor: default; }
+    #status { font-size: 13px; color: #9fb0ff; }
+    #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: rgba(10,14,30,.85); padding: 10px 18px; border-radius: 10px; font-size: 18px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <canvas id="draw"></canvas>
+  <div id="panel">
+    <h1>Runas XR</h1>
+    <div>Dibuja una runa manteniendo el <b>gatillo</b> (o pellizcando con la mano) y suéltalo para lanzar el hechizo hacia donde apuntas.</div>
+    <ul>
+      <li>◯ Círculo → <b>Escudo</b></li>
+      <li>△ Triángulo → <b>Fuego</b></li>
+      <li>⚡ Zigzag → <b>Rayo</b></li>
+      <li>🌀 Espiral → <b>Hielo</b></li>
+    </ul>
+    <div>Cada criatura solo cae con su hechizo. La <b>Sombra</b> se lanza contra ti: bloquéala con el escudo.</div>
+    <div style="margin-top:6px"><b>Combinar:</b> dibuja dos runas distintas seguidas (empieza la segunda en menos de 1 s). La ronda 2 solo se gana combinando:</div>
+    <ul>
+      <li>⚡+△ <b>Plasma</b> · ⚡+🌀 <b>Tormenta helada</b> · △+🌀 <b>Vapor</b></li>
+      <li>◯ + otra runa → escudo ígneo, eléctrico o muro de hielo</li>
+    </ul>
+    <div id="buttons"></div>
+    <div id="status">Comprobando WebXR…</div>
+  </div>
+  <div id="toast"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

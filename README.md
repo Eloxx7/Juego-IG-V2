@@ -4,12 +4,12 @@ Juego WebXR (Three.js) para Meta Quest 3: dibuja runas en el aire con el mando o
 
 | Runa | Hechizo | Vence a |
 |---|---|---|
-| ○ Círculo | Escudo (disco delante de ti, 4 s) | Sombra (se lanza contra ti; si choca con el escudo, muere) |
+| ○ Círculo | Escudo (disco delante de ti, 4 s) | Sombra (se lanza contra ti, si choca con el escudo, muere) |
 | △ Triángulo | Fuego (proyectil) | Cristal |
 | :zap: Zigzag | Rayo (instantáneo) | Orbe |
 | 🌀 Espiral | Hielo (proyectil) | Llama |
 
-Cualquier otro hechizo sobre una criatura muestra "Inmune".
+Cualquier otro hechizo sobre una criatura muestra *"Inmune"*.
 
 ## Combinaciones (ronda 2)
 Al dibujar una runa queda **cargada** 0,8 s (una bola de su color en la punta del mando). Si empiezas otra runa distinta en ese tiempo, se funden en un hechizo combinado; si no, la cargada se lanza sola. El orden no importa.
